@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universe — AI Employees for Everyone</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1c;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #101a32;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #72aaff;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #72aaff;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+}
+
+.primary {
+    background: #397cff;
+    color: white;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #72aaff;
+    color: white;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+h1, h2 {
+    line-height: 1.2;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 7%;
+    background: linear-gradient(135deg, #101e40, #172c58);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    margin-bottom: 22px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 28px;
+    color: #c9d5ee;
+    font-size: 19px;
+}
+
+.ayat {
+    background: #111b30;
+    text-align: center;
+    padding: 55px 8%;
+}
+
+.ayat h2 {
+    color: #8bb8ff;
+    margin-bottom: 25px;
+}
+
+.arabic {
+    font-size: 29px;
+    line-height: 2.2;
+    direction: rtl;
+    color: #f5d995;
+    margin-bottom: 25px;
+}
+
+.translation {
+    max-width: 850px;
+    margin: auto;
+    color: #e0e8f8;
+    font-size: 17px;
+    text-align: left;
+}
+
+.translation p {
+    margin: 15px 0;
+}
+
+.dua {
+    color: #f5d995;
+    margin-top: 25px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #14213d;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #263c65;
+}
+
+.card h3 {
+    color: #83b5ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c4cfe2;
+}
+
+.about {
+    text-align: center;
+    background: #101a32;
+}
+
+.about p {
+    max-width: 800px;
+    margin: 20px auto;
+    color: #c4cfe2;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #050914;
+    color: #aab8d0;
+}
+
+/* Sign-in and registration window */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    background: #14213d;
+    padding: 30px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    color: #83b5ff;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 7px;
+    border: 1px solid #526587;
+    background: #081329;
+    color: white;
+}
+
+.modal-box button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.close {
+    float: right;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 15px;
+    color: #8ff0b0;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AYAT-UL-KURSI AT THE TOP -->
+
+<section class="ayat" id="ayat">
+    <h2>آية الكرسي — Ayat-ul-Kursi</h2>
+    <p>Surah Al-Baqarah (2:255)</p>
+
+    <div class="arabic">
+        اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ
+        لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ
+        لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ
+        مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ
+        يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ
+        وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ
+        وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ
+        وَلَا يَئُودُهُ حِفْظُهُمَا ۚ
+        وَهُوَ الْعَلِيُّ الْعَظِيمُ
+    </div>
+
+    <div class="translation">
+        <h3>English Translation</h3>
+
+        <p>Allah—there is no deity except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth.</p>
+
+        <p>Who is it that can intercede with Him except by His permission? He knows what is before them and what is behind them, and they cannot encompass anything of His knowledge except what He wills.</p>
+
+        <p>His Kursi extends over the heavens and the earth, and preserving them does not tire Him. And He is the Most High, the Most Great.</p>
+
+        <h3 class="dua">Dua 🤲</h3>
+        <p>May Allah protect you and your family, bless your parents, accept your duas, increase your knowledge and wisdom, grant you success in this life and the Hereafter, forgive your sins, and keep you steadfast in your faith.</p>
+        <p><strong>Ameen. 🤲</strong></p>
+    </div>
+</section>
+
+<!-- UNIVERSE NAVIGATION -->
+
+<header>
+    <div class="logo">UNIVERSE</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#individuals">Individuals</a>
+        <a href="#businesses">Businesses</a>
+        <a href="#technology">Technology</a>
+        <button class="secondary" onclick="openModal('login')">Sign In</button>
+        <button class="primary" onclick="openModal('register')">Create Account</button>
+    </nav>
+</header>
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+    <h1>Meet Your AI Employees</h1>
+
+    <p>
+        Building AI employees for individuals and businesses
+        worldwide. Your AI workforce, ready to help you work,
+        learn, create and grow.
+    </p>
+
+    <button class="primary" onclick="openModal('register')">
+        Get Started
+    </button>
+
+    <button class="secondary" onclick="document.getElementById('individuals').scrollIntoView()">
+        Explore AI Employees
+    </button>
+</section>
+
+<!-- INDIVIDUALS -->
+
+<section id="individuals">
+    <h2 class="section-title">AI Employees for Individuals</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Personal AI Assistant</h3>
+            <p>An AI employee to help organize your daily life and tasks.</p>
+        </div>
+
+        <div class="card">
+            <h3>Research AI Employee</h3>
+            <p>Research topics, collect information and prepare reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Learning AI Employee</h3>
+            <p>Help people learn new skills and understand complex subjects.</p>
+        </div>
+
+        <div class="card">
+            <h3>Writing AI Employee</h3>
+            <p>Help with writing, documents, ideas and communication.</p>
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESSES -->
+
+<section id="businesses">
+    <h2 class="section-title">AI Employees for Businesses</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Customer Support</h3>
+            <p>AI employees that help businesses serve customers.</p>
+        </div>
+
+        <div class="card">
+            <h3>Sales and Marketing</h3>
+            <p>Assist with sales operations and marketing activities.</p>
+        </div>
+
+        <div class="card">
+            <h3>Human Resources</h3>
+            <p>Support recruitment, employee communication and HR tasks.</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Development</h3>
+            <p>Assist developers with coding, testing and documentation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Business Operations</h3>
+            <p>Help manage everyday business workflows and operations.</p>
+        </div>
+
+        <div class="card">
+            <h3>Research and Analysis</h3>
+            <p>Help organizations research markets and analyze information.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology" class="about">
+    <h2 class="section-title">Universe Technology</h2>
+
+    <p>
+        Universe aims to develop AI models, AI agents, developer
+        tools, enterprise AI systems and intelligent assistants.
+        Our long-term vision is to build technology that helps
+        individuals and organizations around the world.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Artificial Intelligence</h3>
+            <p>AI models and intelligent systems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Agentic AI</h3>
+            <p>AI agents that can plan and perform tasks with authorization.</p>
+        </div>
+
+        <div class="card">
+            <h3>Developer Tools</h3>
+            <p>Tools for building and managing AI applications.</p>
+        </div>
+
+        <div class="card">
+            <h3>Enterprise AI</h3>
+            <p>AI solutions designed for organizations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- COUNTRY SELECTOR -->
+
+<section class="about">
+    <h2 class="section-title">Join Universe Worldwide</h2>
+
+    <p>Select your country to get started.</p>
+
+    <select id="country" style="padding:14px; width:100%; max-width:400px; border-radius:8px;">
+        <option value="">Select your country</option>
+    </select>
+
+    <br><br>
+
+    <button class="primary" onclick="openModal('register')">
+        Join Universe
+    </button>
+</section>
+
+<footer>
+    <div class="logo">UNIVERSE</div>
+    <p>AI Employees for Individuals and Businesses Worldwide.</p>
+    <p>© 2026 Universe. All rights reserved.</p>
+</footer>
+
+<!-- SIGN IN / CREATE ACCOUNT MODAL -->
+
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="modalTitle">Create Account</h2>
+
+        <form id="accountForm">
+            <input id="fullName" type="text" placeholder="Full Name">
+
+            <input id="email" type="email" placeholder="Email Address" required>
+
+            <input id="password" type="password" placeholder="Password" required>
+
+            <select id="accountCountry" required>
+                <option value="">Select Country</option>
+            </select>
+
+            <button class="primary" type="submit" id="submitButton">
+                Create Account
+            </button>
+        </form>
+
+        <p id="message"></p>
+
+        <button class="secondary" onclick="switchMode()">
+            Switch Sign In / Create Account
+        </button>
+    </div>
+</div>
+
+<script>
+
+// COUNTRY LIST
+
+const countries = [
+"Afghanistan","Albania","Algeria","Andorra","Angola",
+"Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
+"Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+"Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+"Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria",
+"Burkina Faso","Burundi","Cambodia","Cameroon","Canada",
+"Cape Verde","Central African Republic","Chad","Chile","China",
+"Colombia","Comoros","Costa Rica","Croatia","Cuba","Cyprus",
+"Czechia","Democratic Republic of the Congo","Denmark","Djibouti",
+"Dominica","Dominican Republic","Ecuador","Egypt","El Salvador",
+"Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia",
+"Fiji","Finland","France","Gabon","Gambia","Georgia","Germany",
+"Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau",
+"Guyana","Haiti","Honduras","Hungary","Iceland","India",
+"Indonesia","Iran","Iraq","Ireland","Israel","Italy",
+"Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya",
+"Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon",
+"Lesotho","Liberia","Libya","Liechtenstein","Lithuania",
+"Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali",
+"Malta","Marshall Islands","Mauritania","Mauritius","Mexico",
+"Micronesia","Moldova","Monaco","Mongolia","Montenegro",
+"Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
+"Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
+"North Korea","North Macedonia","Norway","Oman","Pakistan",
+"Palau","Palestine","Panama","Papua New Guinea","Paraguay",
+"Peru","Philippines","Poland","Portugal","Qatar","Romania",
+"Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+"Saint Vincent and the Grenadines","Samoa","San Marino",
+"Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
+"Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia",
+"Solomon Islands","Somalia","South Africa","South Korea",
+"South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden",
+"Switzerland","Syria","Taiwan","Tajikistan","Tanzania",
+"Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago",
+"Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine",
+"United Arab Emirates","United Kingdom","United States",
+"Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela",
+"Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+const countrySelects = [
+    document.getElementById("country"),
+    document.getElementById("accountCountry")
+];
+
+countries.forEach(country => {
+    countrySelects.forEach(select => {
+        const option = document.createElement("option");
+        option.value = country;
+        option.textContent = country;
+        select.appendChild(option);
+    });
+});
+
+// MODAL FUNCTIONS
+
+let mode = "register";
+
+function openModal(selectedMode) {
+    mode = selectedMode;
+    updateModal();
+    document.getElementById("accountModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("accountModal").style.display = "none";
+}
+
+function switchMode() {
+    mode = mode === "register" ? "login" : "register";
+    updateModal();
+}
+
+function updateModal() {
+    const registering = mode === "register";
+
+    document.getElementById("modalTitle").textContent =
+        registering ? "Create Your Universe Account" : "Sign In to Universe";
+
+    document.getElementById("submitButton").textContent =
+        registering ? "Create Account" : "Sign In";
+
+    document.getElementById("fullName").style.display =
+        registering ? "block" : "none";
+
+    document.getElementById("accountCountry").style.display =
+        registering ? "block" : "none";
+
+    document.getElementById("message").textContent = "";
+}
+
+// DEMO FORM — NOT CONNECTED TO A REAL ACCOUNT SYSTEM
+
+document.getElementById("accountForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+        mode === "register"
+        ? "Demo only: Your registration form is working! A secure account system still needs to be connected."
+        : "Demo only: Your sign-in form is working! A real authentication service still needs to be connected.";
+});
+
+</script>
+
+</body>
+</html>
